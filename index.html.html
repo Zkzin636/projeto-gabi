@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desde que pedi a Laura em namoro</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-image:  url(FUNDO-PIETTRO.jpg);
+      background-size: cover;
+      color: #fff;
+      text-align: center;
+      padding: 40px;
+    }
+
+    h1 {
+      font-size: 2.8em;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.5em;
+      margin-bottom: 30px;
+    }
+
+    #contador {
+      font-size: 2em;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+
+    .foto {
+      width: 300px;
+      border-radius: 20px;
+      border: 4px solid white;
+      margin: 20px auto;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      display: block;
+    }
+
+    .mensagem {
+      font-size: 1.3em;
+      max-width: 600px;
+      margin: 20px auto;
+      background-color: rgba(0, 0, 0, 0.5);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+
+    audio {
+      margin-top: 30px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .aviso {
+      font-size: 0.9em;
+      margin-top: 10px;
+      color: #ffd;
+    }
+  </style>
+</head>
+<body onclick="tocarMusica()">
+  <h1>💖 Desde que pedi a Gabi em namoro 💖</h1>
+  <h2>15 de julho de 2025, às 9:55</h2>
+
+  <img src="foto-PIETTRO.jpg" alt="Foto do casal" class="foto">
+
+  <div id="contador">Carregando tempo... ❤️‍🔥</div>
+
+  <div class="mensagem">
+    <p>
+      Desde que te pedi em namoro minha princesa , eu me senti completo , feliz , parece que sempre era pra eu ter feito isso.  Você com certeza é a minha metade , eu te amo mil milhões princesa.  Quero viver o resto da minha vida com vc , espero sempre te fazer feliz , vou dar meu máximo pra isso . Feliz nossos 2 meses meu amor!
+    </p>
+  </div>
+
+  <audio id="musica" controls loop>
+    <source src="MUSIC-PIETTRO.mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio.
+  </audio>
+  <div class="aviso">🎵 Toque na tela para iniciar a música (alguns navegadores exigem interação)</div>
+
+  <script>
+    const dataInicial = new Date("2025-07-15T21:55:00");
+
+    function atualizarContador() {
+      const agora = new Date();
+      const diff = agora - dataInicial;
+
+      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutos = Math.floor((diff / (1000 * 60)) % 60);
+      const segundos = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("contador").textContent =
+        `${dias} dias, ${horas} horas, ${minutos} minutos e ${segundos} segundos 💕`;
+    }
+
+    setInterval(atualizarContador, 1000);
+    atualizarContador();
+
+    function tocarMusica() {
+      const audio = document.getElementById("musica");
+      audio.play().catch((e) => {
+        console.log("Autoplay bloqueado, aguarde interação do usuário.");
+      });
+    }
+  </script>
+</body>
+</html>
